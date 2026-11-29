@@ -1,0 +1,200 @@
+[
+    {
+        "id": "e67de357ee0656e2",
+        "type": "mqtt in",
+        "z": "f32ff78c1111c64e",
+        "name": "Sensor Suhu",
+        "topic": "iot/2410010200/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "aa2c227faa901ae4",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "6bc7fefcdf44f721",
+                "74a3cccfcab3b3a3"
+            ]
+        ]
+    },
+    {
+        "id": "6bc7fefcdf44f721",
+        "type": "ui_gauge",
+        "z": "f32ff78c1111c64e",
+        "name": "Gauge Suhu",
+        "group": "b6c3e3f0d8747e2a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Monitoring Suhu DHT22",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "28",
+        "seg2": "35",
+        "x": 410,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "99138800b2307da3",
+        "type": "ui_switch",
+        "z": "f32ff78c1111c64e",
+        "name": "Kontrol Relay",
+        "label": "Saklar Relay (GPIO 26)",
+        "tooltip": "",
+        "group": "f8075bc560569141",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "iot/2410010200/aktuator/relay",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "50b1cbd9bde0c44d"
+            ]
+        ]
+    },
+    {
+        "id": "50b1cbd9bde0c44d",
+        "type": "mqtt out",
+        "z": "f32ff78c1111c64e",
+        "name": "Publish Relay",
+        "topic": "iot/2410010200/aktuator/relay",
+        "qos": "0",
+        "retain": "false",
+        "broker": "aa2c227faa901ae4",
+        "x": 410,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ba9ef48886ee50bd",
+        "type": "ui_slider",
+        "z": "f32ff78c1111c64e",
+        "name": "Slider PWM",
+        "label": "Kecerahan LED PWM (GPIO 2)",
+        "tooltip": "",
+        "group": "f8075bc560569141",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "iot/2410010200/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "x": 150,
+        "y": 280,
+        "wires": [
+            [
+                "d632401e9d61a8e2"
+            ]
+        ]
+    },
+    {
+        "id": "d632401e9d61a8e2",
+        "type": "mqtt out",
+        "z": "f32ff78c1111c64e",
+        "name": "Publish PWM",
+        "topic": "iot/2410010200/aktuator/pwm",
+        "qos": "0",
+        "retain": "false",
+        "broker": "aa2c227faa901ae4",
+        "x": 410,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "74a3cccfcab3b3a3",
+        "type": "debug",
+        "z": "f32ff78c1111c64e",
+        "name": "Debug Suhu",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 410,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "aa2c227faa901ae4",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Local",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "b6c3e3f0d8747e2a",
+        "type": "ui_group",
+        "name": "Monitoring Sensor",
+        "tab": "6b515c6b09d60992",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "f8075bc560569141",
+        "type": "ui_group",
+        "name": "Kontrol Aktuator",
+        "tab": "6b515c6b09d60992",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "6b515c6b09d60992",
+        "type": "ui_tab",
+        "name": "Dashboard IoT Materi 10",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "96ae8a4c0f72b56b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
